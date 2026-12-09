@@ -33,6 +33,7 @@
     }
   },
   "scripts": {
+    "prebuild": "npx @biomejs/biome check ./src && npm run test",
     "build": "npm run build:css && vite build",
     "build:css": "npm run build:scss && npm run build:mincss",
     "build:scss": "sass style/index.scss style/index.css",
