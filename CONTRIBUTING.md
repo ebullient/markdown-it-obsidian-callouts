@@ -48,6 +48,7 @@ npm run dev            # Runs Vitest in watch mode
 ### Using VS Code Locally
 
 When developing with VS Code locally:
+
 1. Open the project in VS Code
 2. Navigate to the Explorer view
 3. Find the "NPM SCRIPTS" section in the Explorer
@@ -56,6 +57,7 @@ When developing with VS Code locally:
 ### Running manually
 
 When using GitHub Codespaces or another editor:
+
 1. Install dependencies:
 
    ```bash
@@ -81,6 +83,7 @@ When using GitHub Codespaces or another editor:
 ## Code Style and Formatting
 
 This project uses:
+
 - EditorConfig for consistent whitespace
 - Vite for build processes
 - Biome for linting and formatting
