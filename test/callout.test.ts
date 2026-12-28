@@ -13,6 +13,20 @@ test("mdItObsidianCallouts normal blockquote unchanged", ({ expect }) => {
     expect(normalBlockquoteResult).not.toContain('class="callout-title-inner"');
 });
 
+test("a header alone does not leave an empty paragraph", ({ expect }) => {
+    for (const input of [
+        "> [!note] Title only\n",
+        "> [!note]\n>\n> Body\n",
+        "> [!note] List\n> - item\n",
+        "> [!note] Code\n> ~~~js\n> x()\n> ~~~\n",
+    ]) {
+        const html = md.render(input);
+        expect(html).toContain('class="callout-content"');
+        expect(html).not.toContain("<p></p>");
+    }
+    expect(md.render("> [!note]\n> *Body*")).toContain("<p><em>Body</em></p>");
+});
+
 test("mdItObsidianCallouts callout", ({ expect }) => {
     const blockquoteResult = md.render(`
 > [!note]
