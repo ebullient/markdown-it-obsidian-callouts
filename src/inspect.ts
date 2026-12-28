@@ -152,6 +152,18 @@ export function inspectBlockquoteContent(iterable: Token[], startIdx: number) {
             iterable[contentIdx].content = iterable[contentIdx].content
                 .replace(callout, "")
                 .trim();
+
+            // A header on its own consumes the entire first paragraph.
+            const open = iterable[contentIdx - 1];
+            const close = iterable[contentIdx + 1];
+            if (
+                !iterable[contentIdx].content &&
+                open?.type === "paragraph_open" &&
+                close?.type === "paragraph_close"
+            ) {
+                open.hidden = true;
+                close.hidden = true;
+            }
         }
     }
 }
